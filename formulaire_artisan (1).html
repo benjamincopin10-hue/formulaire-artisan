@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication client artisan — votre regard nous serait précieux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #fef9f0 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2c2c2a;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #5f5e5a;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #d3d1c7;
+            text-align: left;
+            margin-bottom: 2.5rem;
+        }
+
+        .intro-box p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444441;
+            margin-bottom: 1rem;
+        }
+
+        .intro-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .progress-bar {
+            margin-bottom: 2rem;
+        }
+
+        .progress {
+            background: #d3d1c7;
+            height: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-fill {
+            background: #185fa5;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #5f5e5a;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            min-height: 200px;
+        }
+
+        .form-section label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #2c2c2a;
+        }
+
+        .form-section input[type="text"],
+        .form-section input[type="email"],
+        .form-section input[type="tel"],
+        .form-section textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #b4b2a9;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-section textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-section input[type="text"]:focus,
+        .form-section input[type="email"]:focus,
+        .form-section input[type="tel"]:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #185fa5;
+            box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .radio-label:hover {
+            background: #f1efe8;
+        }
+
+        .radio-label input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #185fa5;
+        }
+
+        .radio-label span {
+            font-size: 15px;
+            color: #444441;
+        }
+
+        .helper-text {
+            font-size: 14px;
+            color: #5f5e5a;
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 1rem;
+        }
+
+        .info-box-success {
+            background: #eaf3de;
+            border: 1px solid #97c459;
+            color: #3b6d11;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #b4b2a9;
+            background: white;
+            color: #2c2c2a;
+            transition: all 0.2s;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #f1efe8;
+        }
+
+        .btn:disabled {
+            background: #d3d1c7;
+            color: #888780;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #185fa5;
+            color: white;
+            border-color: #185fa5;
+        }
+
+        .btn-primary:hover {
+            background: #0c447c;
+        }
+
+        /* Écran de succès */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding-top: 4rem;
+        }
+
+        .success-screen.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 1rem;
+        }
+
+        .success-screen h1 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #2c2c2a;
+        }
+
+        .success-screen p {
+            font-size: 16px;
+            color: #5f5e5a;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .message-box {
+            background: #e6f1fb;
+            border: 1px solid #85b7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .message-box-warning {
+            background: #faeeda;
+            border-color: #ef9f27;
+        }
+
+        .message-box p {
+            font-size: 14px;
+            color: #185fa5;
+            margin: 0;
+        }
+
+        .message-box-warning p {
+            color: #854f0b;
+        }
+
+        .success-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .success-buttons .btn {
+            flex: 1;
+        }
+
+        .download-btn {
+            background: #185fa5;
+            color: white;
+            border-color: #185fa5;
+        }
+
+        .download-btn:hover {
+            background: #0c447c;
+        }
+
+        .reset-btn {
+            background: white;
+            color: #185fa5;
+            border: 1px solid #185fa5;
+        }
+
+        .reset-btn:hover {
+            background: #e6f1fb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Formulaire -->
+        <div id="form-content">
+            <div class="header">
+                <h1>Communication client artisan</h1>
+                <p>votre regard nous serait précieux</p>
+                
+                <div class="intro-box">
+                    <p>Bonjour,</p>
+                    <p>Je m'appelle <strong>Benjamin Copin</strong> et je travaille sur un projet visant à aider les artisans à mieux gérer la partie <strong>communication client</strong> : réponses aux demandes, préparation des devis, relances.</p>
+                    <p>Avant de construire quoi que ce soit, je cherche à comprendre le <strong>quotidien réel</strong> des artisans sur ces sujets — c'est pourquoi votre retour me serait très précieux.</p>
+                    <p><strong>Ce questionnaire prend 3 à 5 minutes</strong> et reste anonyme si vous le souhaitez. Aucune sollicitation commerciale ne suivra ; je suis en phase d'écoute, pas de vente.</p>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Question 1 / 12</div>
+            </div>
+
+            <form id="mainForm">
+                <!-- Q0a: Prénom -->
+                <div class="form-section" id="section-0">
+                    <label>Votre prénom (facultatif)</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Ex: Jean">
+                </div>
+
+                <!-- Q0b: Métier -->
+                <div class="form-section" id="section-1" style="display: none;">
+                    <label>Votre métier ou nom d'entreprise (facultatif)</label>
+                    <input type="text" id="metier" name="metier" placeholder="Ex: Plombier-chauffagiste">
+                </div>
+
+                <!-- Q0c: Département -->
+                <div class="form-section" id="section-2" style="display: none;">
+                    <label>Votre département (facultatif)</label>
+                    <input type="text" id="departement" name="departement" placeholder="Ex: 62 ou 75">
+                </div>
+
+                <!-- Q1: Métier principal -->
+                <div class="form-section" id="section-3" style="display: none;">
+                    <label>Quel est votre métier principal ?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Plaquiste / plâtrier">
+                            <span>Plaquiste / plâtrier</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Peintre en bâtiment">
+                            <span>Peintre en bâtiment</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Menuisier">
+                            <span>Menuisier</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Électricien">
+                            <span>Électricien</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Plombier-chauffagiste">
+                            <span>Plombier-chauffagiste</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Multi-services / petits travaux BTP">
+                            <span>Multi-services / petits travaux BTP</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="metierPrincipal" value="Autre (préciser)">
+                            <span>Autre (préciser)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q2: Devis par mois -->
+                <div class="form-section" id="section-4" style="display: none;">
+                    <label>En moyenne, combien de devis envoyez-vous par mois sur les 6 derniers mois ?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="devisParMois" value="Moins de 5">
+                            <span>Moins de 5</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devisParMois" value="5 à 10">
+                            <span>5 à 10</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devisParMois" value="11 à 25">
+                            <span>11 à 25</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devisParMois" value="26 à 50">
+                            <span>26 à 50</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devisParMois" value="Plus de 50">
+                            <span>Plus de 50</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devisParMois" value="Je ne sais pas exactement">
+                            <span>Je ne sais pas exactement</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q3: Heures admin -->
+                <div class="form-section" id="section-5" style="display: none;">
+                    <label>Combien d'heures par semaine passez-vous sur l'admin (mails, devis, relances) ?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="heuresAdmin" value="Moins de 2 heures">
+                            <span>Moins de 2 heures</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="heuresAdmin" value="2 à 5 heures">
+                            <span>2 à 5 heures</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="heuresAdmin" value="5 à 10 heures">
+                            <span>5 à 10 heures</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="heuresAdmin" value="Plus de 10 heures">
+                            <span>Plus de 10 heures</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q4: Qui répond -->
+                <div class="form-section" id="section-6" style="display: none;">
+                    <label>Qui répond principalement aux demandes entrantes (mail, WhatsApp, téléphone) ?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="quiRepond" value="Moi seul(e)">
+                            <span>Moi seul(e)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="quiRepond" value="Mon conjoint(e) ou un proche">
+                            <span>Mon conjoint(e) ou un proche</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="quiRepond" value="Un(e) associé(e)">
+                            <span>Un(e) associé(e)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="quiRepond" value="Une assistante / secrétaire (interne ou externalisée)">
+                            <span>Une assistante / secrétaire (interne ou externalisée)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="quiRepond" value="Personne — ça reste parfois sans réponse">
+                            <span>Personne — ça reste parfois sans réponse</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q5: Outil devis -->
+                <div class="form-section" id="section-7" style="display: none;">
+                    <label>Quel outil utilisez-vous pour rédiger vos devis ?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="Word">
+                            <span>Word</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="Excel">
+                            <span>Excel</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="Tactidevis">
+                            <span>Tactidevis</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="Obat">
+                            <span>Obat</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="EBP / Sage">
+                            <span>EBP / Sage</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="Un autre logiciel (préciser)">
+                            <span>Un autre logiciel (préciser)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="outilDevis" value="Aucun outil dédié, je rédige à la main">
+                            <span>Aucun outil dédié, je rédige à la main</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q6: Anecdote -->
+                <div class="form-section" id="section-8" style="display: none;">
+                    <label>Anecdote concrète (optionnel)</label>
+                    <p class="helper-text">Un chantier perdu, un devis raté, un client qui a signé ailleurs faute de réponse rapide...</p>
+                    <textarea id="anecdote" name="anecdote" placeholder="Quelques lignes suffisent..."></textarea>
+                </div>
+
+                <!-- Q7: Appel téléphone -->
+                <div class="form-section" id="section-9" style="display: none;">
+                    <label>Accepteriez-vous un échange de 15 minutes (téléphone ou visio) ?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="appelTeléphone" value="Oui, contactez-moi">
+                            <span>Oui, contactez-moi</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="appelTeléphone" value="Peut-être plus tard">
+                            <span>Peut-être plus tard</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="appelTeléphone" value="Non merci">
+                            <span>Non merci</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q8: Coordonnées (conditionnelle) -->
+                <div class="form-section" id="section-10" style="display: none;">
+                    <label>Pour vous recontacter</label>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; font-size: 14px; color: #5f5e5a; margin-bottom: 0.5rem;">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; color: #5f5e5a; margin-bottom: 0.5rem;">Email</label>
+                        <input type="email" id="email" name="email" placeholder="vous@example.com">
+                    </div>
+                </div>
+
+                <!-- Message si pas de contact demandé -->
+                <div class="form-section" id="section-10-no-contact" style="display: none;">
+                    <div class="info-box info-box-success">
+                        ✓ Vos réponses seront conservées. Merci pour votre temps !
+                    </div>
+                </div>
+            </form>
+
+            <div class="buttons">
+                <button type="button" class="btn" id="prevBtn" onclick="previousQuestion()" disabled>← Précédent</button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Suivant →</button>
+            </div>
+        </div>
+
+        <!-- Écran de succès -->
+        <div id="success-screen" class="success-screen">
+            <div class="success-icon">✅</div>
+            <h1>Merci pour votre temps !</h1>
+            <p>Vos réponses vont vraiment m'aider à comprendre la réalité du terrain.</p>
+            
+            <div id="success-message"></div>
+            
+            <p style="font-size: 14px; color: #5f5e5a; margin-bottom: 2rem;">
+                Bonne journée,<br><strong>Benjamin</strong>
+            </p>
+
+            <div class="success-buttons">
+                <button class="btn download-btn" onclick="downloadCSV()">📥 Télécharger mes réponses (CSV)</button>
+                <button class="btn reset-btn" onclick="resetForm()">↻ Remplir un autre formulaire</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 11;
+        const formData = {};
+
+        function updateProgress() {
+            const percentage = ((currentStep + 1) / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `Question ${currentStep + 1} / ${totalSteps}`;
+            document.getElementById('prevBtn').disabled = currentStep === 0;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function showSection(n) {
+            for (let i = 0; i < totalSteps; i++) {
+                const section = document.getElementById(`section-${i}`);
+                const noContactSection = document.getElementById('section-10-no-contact');
+                if (i === n) {
+                    section.style.display = 'block';
+                    if (noContactSection) noContactSection.style.display = 'none';
+                } else {
+                    if (section) section.style.display = 'none';
+                }
+            }
+
+            // Afficher/masquer le champ de contact conditionnellement
+            if (n === 10) {
+                const appelValue = document.querySelector('input[name="appelTeléphone"]:checked')?.value;
+                const contactSection = document.getElementById('section-10');
+                const noContactSection = document.getElementById('section-10-no-contact');
+                
+                if (appelValue === 'Oui, contactez-moi' || appelValue === 'Peut-être plus tard') {
+                    if (contactSection) contactSection.style.display = 'block';
+                    if (noContactSection) noContactSection.style.display = 'none';
+                } else if (appelValue === 'Non merci') {
+                    if (contactSection) contactSection.style.display = 'none';
+                    if (noContactSection) noContactSection.style.display = 'block';
+                }
+            }
+
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            // Collecte les données du formulaire
+            const formElements = document.querySelectorAll('#mainForm input, #mainForm textarea');
+            formElements.forEach(el => {
+                if (el.type === 'radio' || el.type === 'checkbox') {
+                    if (el.checked) formData[el.name] = el.value;
+                } else {
+                    formData[el.name] = el.value;
+                }
+            });
+
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                showSection(currentStep);
+            } else {
+                // Validation avant soumission
+                if (!formData.metierPrincipal || !formData.devisParMois || 
+                    !formData.heuresAdmin || !formData.quiRepond || 
+                    !formData.outilDevis || !formData.appelTeléphone) {
+                    alert('Veuillez remplir tous les champs obligatoires');
+                    return;
+                }
+
+                if ((formData.appelTeléphone === 'Oui, contactez-moi' || 
+                     formData.appelTeléphone === 'Peut-être plus tard') &&
+                    !formData.telephone && !formData.email) {
+                    alert('Veuillez fournir au moins un numéro de téléphone ou une adresse email');
+                    return;
+                }
+
+                submitForm();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentStep > 0) {
+                currentStep--;
+                showSection(currentStep);
+            }
+        }
+
+        function submitForm() {
+            // Recollecte les données finales
+            const formElements = document.querySelectorAll('#mainForm input, #mainForm textarea');
+            formElements.forEach(el => {
+                if (el.type === 'radio' || el.type === 'checkbox') {
+                    if (el.checked) formData[el.name] = el.value;
+                } else {
+                    formData[el.name] = el.value;
+                }
+            });
+
+            document.getElementById('form-content').style.display = 'none';
+            document.getElementById('success-screen').classList.add('active');
+
+            // Affiche le message approprié
+            const messageDiv = document.getElementById('success-message');
+            if (formData.appelTeléphone === 'Oui, contactez-moi') {
+                messageDiv.innerHTML = `
+                    <div class="message-box">
+                        <p><strong>Je vous recontacte dans les prochains jours.</strong></p>
+                    </div>
+                `;
+            } else if (formData.appelTeléphone === 'Peut-être plus tard') {
+                messageDiv.innerHTML = `
+                    <div class="message-box message-box-warning">
+                        <p><strong>Je reviendrai vers vous quand le projet aura un peu plus de forme — toujours sans engagement.</strong></p>
+                    </div>
+                `;
+            }
+        }
+
+        function downloadCSV() {
+            const headers = ['Prénom', 'Métier', 'Département', 'Métier Principal', 'Devis/mois', 
+                           'Heures Admin', 'Qui répond', 'Outil Devis', 'Anecdote', 
+                           'Appel téléphone', 'Téléphone', 'Email'];
+            const values = [
+                formData.prenom || '', 
+                formData.metier || '', 
+                formData.departement || '', 
+                formData.metierPrincipal || '',
+                formData.devisParMois || '', 
+                formData.heuresAdmin || '', 
+                formData.quiRepond || '', 
+                formData.outilDevis || '',
+                formData.anecdote || '', 
+                formData.appelTeléphone || '', 
+                formData.telephone || '', 
+                formData.email || ''
+            ];
+            
+            const csv = [
+                headers.join(','),
+                values.map(v => `"${v.replace(/"/g, '""')}"`).join(',')
+            ].join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'reponses_formulaire.csv');
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function resetForm() {
+            // Réinitialise le formulaire
+            document.getElementById('mainForm').reset();
+            Object.keys(formData).forEach(key => delete formData[key]);
+            
+            document.getElementById('form-content').style.display = 'block';
+            document.getElementById('success-screen').classList.remove('active');
+            
+            currentStep = 0;
+            showSection(0);
+        }
+
+        // Initialisation
+        showSection(0);
+    </script>
+</body>
+</html>
